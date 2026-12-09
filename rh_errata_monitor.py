@@ -701,7 +701,7 @@ def format_report_md(
             for doc in docs:
                 r = _errata_row(doc)
                 lines.append(
-                    f"  - [{r['id']} - {r['synopsis']}]({r['url']}) - {r['severity']}"
+                    f"  - {r['date']} - [{r['id']} - {r['synopsis']}] ({r['url']}) - {r['severity']}"
                     + _cvss_md(r)
                 )
 
@@ -733,7 +733,7 @@ def format_report_flat_md(docs: list[dict], since_date: str = "") -> str:
         for doc in docs:
             r = _errata_row(doc)
             lines.append(
-                f"  - [{r['id']} - {r['synopsis']}]({r['url']}) - {r['severity']}"
+                f"  - {r['date']} - [{r['id']} - {r['synopsis']}] ({r['url']}) - {r['severity']}"
                 + _cvss_md(r)
             )
 

@@ -137,19 +137,19 @@ The default format is `md` (Markdown), which is convenient for pasting into wiki
 ```markdown
 ### satellite-releases (2 new errata since 2026-08-20)
 
-  - [RHBA-2026:51087 - Satellite 6 Client Bug Fix Update](https://access.redhat.com/errata/RHBA-2026:51087) - None - Max CVSS v3: unavailable
-  - [RHSA-2024:2010 - Important: Satellite 6.15.0 release](https://access.redhat.com/errata/RHSA-2024:2010) - Important - Max CVSS v3: unavailable
+  - 2026-12-05 - [RHBA-2026:51087 - Satellite 6 Client Bug Fix Update] (https://access.redhat.com/errata/RHBA-2026:51087) - None - Max CVSS v3: unavailable
+  - 2026-11-28 - [RHSA-2024:2010 - Important: Satellite 6.15.0 release] (https://access.redhat.com/errata/RHSA-2024:2010) - Important - Max CVSS v3: unavailable
 
 ### aap-setup-bundle (1 new erratum since 2026-08-20)
 
-  - [RHBA-2026:67611 - Red Hat Ansible Automation Platform 2.7 Setup Bundle Release Update](https://access.redhat.com/errata/RHBA-2026:67611) - None - Max CVSS v3: unavailable
+  - 2026-12-01 - [RHBA-2026:67611 - Red Hat Ansible Automation Platform 2.7 Setup Bundle Release Update] (https://access.redhat.com/errata/RHBA-2026:67611) - None - Max CVSS v3: unavailable
 
 **Total: 3 new errata since 2026-08-20 across 2 filters**
 
 [Explaining Red Hat Errata (RHSA, RHBA, and RHEA)](https://access.redhat.com/articles/explaining_redhat_errata)
 ```
 
-The `since DATE` suffix always appears for `monitor` (it always queries from a known date) and only appears for `search` when `--after` was explicitly passed. Filters with no results render as a single `  - none` line.
+The `since DATE` suffix always appears for `monitor` (it always queries from a known date) and only appears for `search` when `--after` was explicitly passed. Filters with no results render as a single `  - none` line. Each erratum's release date (YYYY-MM-DD format) appears at the beginning of its line for easy scanning and natural sort order.
 
 The example illustrates unavailable scores. When scores are available, each
 erratum instead shows a value such as `Max CVSS v3: 7.5`. See
