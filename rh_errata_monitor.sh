@@ -576,7 +576,7 @@ format_errata_csv_rows() {
 }
 
 format_errata_md() {
-    # Markdown bullet rows (indented 2 spaces): "  - [id - synopsis](url) - severity"
+    # Markdown bullet rows (indented 2 spaces): "  - YYYY-MM-DD - [id - synopsis] (url) - severity"
     # filter_name is accepted (unused) for signature symmetry with the
     # other format_errata_* helpers.
     local docs_json="$1"
@@ -588,7 +588,8 @@ format_errata_md() {
             else (.max_cvss3 | tostring | if contains(".") then . else . + ".0" end) +
                  (if .cvss3_status == "partial" then " (partial)" else "" end)
             end;
-        .[] | "  - [\(.id // "N/A") - \(.portal_synopsis // "N/A")](\(.view_uri // "N/A")) - \(.portal_severity // "None")" +
+        .[] | "  - " + ((.portal_publication_date // "N/A") | .[:10]) + 
+        " - [\(.id // "N/A") - \(.portal_synopsis // "N/A")] (\(.view_uri // "N/A")) - \(.portal_severity // "None")" +
         (if has("_cvss") then " - Max CVSS v3: " + (._cvss | cvss_label) else "" end)
     '
 }
